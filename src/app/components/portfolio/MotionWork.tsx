@@ -21,17 +21,17 @@ type MotionVideo = {
 
 const VIDEOS: MotionVideo[] = [
   {
-    slug: "azuki-documentary",
-    title: "Azuki documentary",
-    meta: "Client work · my section",
-    youtubeId: "qQLbioBtXyI",
-  },
-  {
     slug: "about-me",
     title: "About Me",
     meta: "Motion graphics · class project",
     src: aboutMeVideo,
     poster: aboutMePoster,
+  },
+  {
+    slug: "azuki-documentary",
+    title: "Azuki documentary",
+    meta: "Client work · my section",
+    youtubeId: "qQLbioBtXyI",
   },
   {
     slug: "ocean-blue",
@@ -195,7 +195,7 @@ function VideoTile({
 
           <div className="absolute inset-0 flex items-center justify-center">
             <div
-              className={`flex items-center justify-center rounded-full border border-white/40 bg-white/15 backdrop-blur-md transition-transform duration-300 group-hover:scale-110 ${
+              className={`flex items-center justify-center rounded-full border border-white/50 bg-black/35 backdrop-blur-md transition-transform duration-300 group-hover:scale-110 ${
                 featured ? "h-16 w-16" : "h-12 w-12"
               }`}
             >

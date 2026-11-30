@@ -2,6 +2,10 @@ import twineImg from "../../../imports/twine-thumbnail.png";
 import harmonyImg from "../../../imports/harmonia-thumbnail.png";
 import twineMockup from "../../../imports/twine-phone-mockup.png";
 import harmonyMockup from "../../../imports/harmonia-phone-mockup.png";
+import digitalClosetMockup from "../../../imports/digital-closet/dc-phone-mockup.png";
+import digitalClosetGrid from "../../../imports/digital-closet/dc-closet-grid.png";
+import digitalClosetLook from "../../../imports/digital-closet/dc-get-the-look.png";
+import digitalClosetReview from "../../../imports/digital-closet/dc-review-photo.png";
 
 export type CaseStudy = {
   slug: string;
@@ -191,6 +195,56 @@ export const projects: CaseStudy[] = [
       "Tested with 4 households over 2 weeks. Three said housework conversations got easier. One kept using the prototype after the study.",
     reflection:
       "I had to unlearn a lot of default product habits. The win was knowing when to stop adding features.",
+    next: "digital-closet",
+  },
+  {
+    slug: "digital-closet",
+    n: "03",
+    year: "2026",
+    title: "Digital Closet",
+    tag: "A closet app that remembers what you own",
+    role: "Product · Interaction · Components",
+    blurb:
+      "The Dressing Room, a digital closet for college students. I designed how clothes get in (camera, photo tips, Make Pretty) and how you find them again.",
+    img: digitalClosetMockup,
+    mockup: digitalClosetMockup,
+    device: "phone",
+    tileColor: "#4e5b48",
+    hue: "from-[#1d2419] to-[var(--portfolio-bg)]",
+    meta: [
+      { label: "Role", value: "Product Designer" },
+      { label: "Focus", value: "My Closet · Add Item" },
+      { label: "Team", value: "8 students" },
+      { label: "Year", value: "2026" },
+    ],
+    premise:
+      "How do you get someone's real clothes into an app, and make them easy to find again?",
+    chapters: [
+      {
+        n: "I",
+        title: "Forgotten clothes",
+        body: "In seven interviews, college students told us they forget what they own and that planning outfits takes too long.",
+      },
+      {
+        n: "II",
+        title: "Getting clothes in",
+        body: "Photo tips, a Make Pretty backdrop, and an optional, tap-only details form make adding an item quick and keep the closet consistent.",
+      },
+      {
+        n: "III",
+        title: "Finding them again",
+        body: "A searchable closet grid with category chips, item pages linked to saved looks, and a wishlist that turns Pinterest links into shoppable pieces.",
+      },
+    ],
+    gallery: [
+      { src: digitalClosetGrid, caption: "My Clothes" },
+      { src: digitalClosetReview, caption: "Make Pretty" },
+      { src: digitalClosetLook, caption: "Get the look" },
+    ],
+    outcome:
+      "A closet flow that makes adding clothes fast and keeps every item looking like it belongs.",
+    reflection:
+      "Eight people in one Figma file is its own design problem. Shared components and clear ownership kept it one app.",
     next: "twine",
   },
 ];

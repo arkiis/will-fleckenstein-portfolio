@@ -4,6 +4,7 @@ import { ImageLoader } from "./ImageLoader";
 import { findProject, projects, type CaseStudy } from "./projects";
 import { TwineCaseStudy } from "./TwineCaseStudy";
 import { HarmonyCaseStudy } from "./HarmonyCaseStudy";
+import { DigitalClosetCaseStudy } from "./DigitalClosetCaseStudy";
 import { useTheme } from "../../contexts/ThemeContext";
 import { useCaseStudyScrollTracking } from "../../hooks/useCaseStudyScrollTracking";
 import { Nav } from "./Nav";
@@ -17,6 +18,7 @@ export function CaseStudyPage({
 }) {
   if (slug === "harmony") return <HarmonyCaseStudy onNavigate={onNavigate} />;
   if (slug === "twine") return <TwineCaseStudy onNavigate={onNavigate} />;
+  if (slug === "digital-closet") return <DigitalClosetCaseStudy onNavigate={onNavigate} />;
   const project = findProject(slug) ?? projects[0];
   const { theme, colors } = useTheme();
 

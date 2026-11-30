@@ -10,6 +10,7 @@ import {
   Box,
   RotateCw,
   Layers,
+  Sparkles,
 } from "lucide-react";
 import { findProject, projects } from "./projects";
 import { useTheme } from "../../contexts/ThemeContext";
@@ -27,6 +28,12 @@ import wishlistPasteSheet from "../../../imports/digital-closet/dc-wishlist-past
 import wishlistGrid from "../../../imports/digital-closet/dc-wishlist-grid.png";
 import getTheLook from "../../../imports/digital-closet/dc-get-the-look.png";
 import pieceDetail from "../../../imports/digital-closet/dc-piece-detail.png";
+import photoTipLight from "../../../imports/digital-closet/dc-photo-tip-light.png";
+import photoTipBackground from "../../../imports/digital-closet/dc-photo-tip-background.png";
+import reviewPhotoOriginal from "../../../imports/digital-closet/dc-review-photo-original.png";
+import emptyCloset from "../../../imports/digital-closet/dc-empty-closet.png";
+import emptyWishlist from "../../../imports/digital-closet/dc-empty-wishlist.png";
+import linkError from "../../../imports/digital-closet/dc-link-error.png";
 import avatarOutfit1 from "../../../imports/digital-closet/dc-avatar-outfit-1.jpg";
 import avatarOutfit2 from "../../../imports/digital-closet/dc-avatar-outfit-2.jpg";
 
@@ -470,13 +477,19 @@ const MY_SCREENS = [
   { src: closetGrid, label: "My Clothes", alt: "My Clothes grid with search and category chips" },
   { src: itemDetail, label: "Item detail", alt: "Item detail for a green top with color, size, and fabric chips" },
   { src: addSourceSheet, label: "Add item", alt: "Add to my clothes sheet with Camera and Photos options" },
-  { src: photoTip, label: "Photo tips", alt: "Photo tip: fit the whole item in frame, with bad and good examples" },
-  { src: reviewPhoto, label: "Make Pretty", alt: "Review photo with the Make Pretty toggle on" },
+  { src: photoTip, label: "Tip · Framing", alt: "Photo tip: fit the whole item in frame, with bad and good examples" },
+  { src: photoTipLight, label: "Tip · Light", alt: "Photo tip: use bright, even light, with bad and good examples" },
+  { src: photoTipBackground, label: "Tip · Background", alt: "Photo tip: keep the background plain, with an Open Camera button" },
+  { src: reviewPhotoOriginal, label: "Original", alt: "Review photo showing the original shot on a bed" },
+  { src: reviewPhoto, label: "Make Pretty", alt: "Review photo with the Make Pretty backdrop applied" },
   { src: newItemDetails, label: "New item", alt: "New item form where every field is optional" },
   { src: wishlistPasteSheet, label: "Paste a link", alt: "Add to wishlist sheet asking for a Pinterest or shop link" },
   { src: wishlistGrid, label: "Wishlist", alt: "Wishlist grid of saved Pinterest looks" },
   { src: getTheLook, label: "Get the look", alt: "Get the Look screen with hotspots on each piece of the outfit" },
   { src: pieceDetail, label: "Piece detail", alt: "Mini skirt piece detail with a clean product photo" },
+  { src: emptyCloset, label: "Empty closet", alt: "Empty closet state: Your closet starts here, with an Add item button" },
+  { src: emptyWishlist, label: "Empty wishlist", alt: "Empty wishlist state: Save looks you love, with a Paste a link button" },
+  { src: linkError, label: "Link error", alt: "Error state: We couldn't load this pin, with a Try a different link button" },
 ];
 
 function MyPartSection() {
@@ -499,8 +512,8 @@ function MyPartSection() {
             className="max-w-[520px] text-[15px] leading-[1.8] text-[var(--portfolio-text-muted)] lg:col-span-5"
           >
             I took My Closet and Add Item from lo-fi to hi-fi: the closet grid, item
-            details, the camera flow for adding clothes, and a wishlist that takes Pinterest
-            links. I also built shared components (tabs, search, filter chips, buttons, the
+            details, the camera flow for adding clothes, a wishlist that takes Pinterest
+            links, and the empty and error states around them. I also built shared components (tabs, search, filter chips, buttons, the
             bottom nav) so eight people&apos;s screens would read as one app.
           </motion.p>
         </div>
@@ -533,7 +546,7 @@ function MyPartSection() {
           <div className="w-2 shrink-0" aria-hidden />
         </div>
         <p className="mx-auto mt-2 max-w-[1400px] px-6 text-[10px] uppercase tracking-[0.28em] text-[var(--portfolio-text-muted)]/45 md:px-10">
-          Scroll sideways · 10 hi-fi screens
+          Scroll sideways · {MY_SCREENS.length} hi-fi screens
         </p>
       </motion.div>
     </section>
@@ -582,7 +595,8 @@ const DECISIONS: Decision[] = [
       "Before the camera opens, quick tips show a bad and a good example of each rule: fit the whole item in frame, use bright light, keep the background plain. Users can turn them off for good. After the shot, Make Pretty puts every item on the same backdrop, so the closet looks consistent no matter where the photo was taken.",
     screens: [
       { src: photoTip, alt: "Photo tip with bad and good examples", label: "Photo tips" },
-      { src: reviewPhoto, alt: "Review photo with Original and Make Pretty toggle", label: "Make Pretty" },
+      { src: reviewPhotoOriginal, alt: "Review photo with the original background", label: "Original" },
+      { src: reviewPhoto, alt: "Review photo with the Make Pretty backdrop", label: "Make Pretty" },
     ],
   },
   {
@@ -612,6 +626,21 @@ const DECISIONS: Decision[] = [
       { src: wishlistPasteSheet, alt: "Add to wishlist sheet with a paste link field", label: "Paste a link" },
       { src: getTheLook, alt: "Get the Look with hotspots on each piece", label: "Get the look" },
       { src: pieceDetail, alt: "Mini skirt detail with a clean product photo", label: "Piece detail" },
+    ],
+  },
+  {
+    id: "states",
+    icon: Sparkles,
+    problemTitle: "Empty screens and dead ends",
+    problemBody:
+      "A brand-new closet is empty, and pasted links sometimes fail. Those are the moments people are most likely to give up.",
+    solutionTitle: "Empty and error states that point to the next step",
+    solutionBody:
+      "The empty closet explains the clean-backdrop promise before the first photo, and the empty wishlist says exactly what to paste. When a pin can't load, the error says why (it may be private or gone) and offers one way forward: try a different link.",
+    screens: [
+      { src: emptyCloset, alt: "Empty closet state with an Add item button", label: "Empty closet" },
+      { src: emptyWishlist, alt: "Empty wishlist state with a Paste a link button", label: "Empty wishlist" },
+      { src: linkError, alt: "Link error state with a Try a different link button", label: "Link error" },
     ],
   },
 ];

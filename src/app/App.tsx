@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Hero } from "./components/portfolio/Hero";
 import { Work } from "./components/portfolio/Work";
 import { FunProjects } from "./components/portfolio/FunProjects";
+import { MotionWork } from "./components/portfolio/MotionWork";
 import { About } from "./components/portfolio/About";
 import { Contact } from "./components/portfolio/Contact";
 import { Nav } from "./components/portfolio/Nav";
@@ -69,6 +70,7 @@ function AppContent() {
             <Nav />
             <Hero />
             <Work onOpen={navigate} />
+            <MotionWork />
             <FunProjects />
             <About />
             <Contact />

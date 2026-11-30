@@ -7,6 +7,7 @@ import { analytics } from "../../lib/analytics";
 
 const SECTIONS = [
   { id: "work", label: "Work" },
+  { id: "motion", label: "Motion" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ] as const;

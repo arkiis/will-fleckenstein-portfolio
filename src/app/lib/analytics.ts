@@ -17,6 +17,8 @@ export const analytics = {
 
   funProjectClick: (slug: string) => send("fun_project_click", { slug }),
 
+  motionVideoPlay: (slug: string) => send("motion_video_play", { slug }),
+
   navSectionClick: (section: string) => send("nav_section_click", { section }),
 
   caseStudyView: (caseStudy: string) => send("case_study_view", { case_study: caseStudy }),

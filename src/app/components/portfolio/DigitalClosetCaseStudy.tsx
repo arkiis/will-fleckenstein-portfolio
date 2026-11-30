@@ -41,10 +41,6 @@ const SLUG = "digital-closet";
 const LIVE_PROTOTYPE_URL = "https://dressing-room-theta.vercel.app/#home";
 const DEMO_VIDEO_URL = "https://youtu.be/rY0wE7K9ANU";
 
-/* ────────────────────────────────────────────────────────── */
-/*  Brand palette — sage + walnut, scoped to this page        */
-/* ────────────────────────────────────────────────────────── */
-
 const CLOSET_FRAME_BG =
   "radial-gradient(ellipse 80% 70% at 28% 72%, rgba(96,109,91,0.28), transparent 68%), radial-gradient(ellipse 80% 70% at 72% 72%, rgba(123,94,74,0.2), transparent 68%), radial-gradient(ellipse 100% 80% at 50% 0%, rgba(238,223,207,0.06), transparent 55%), var(--portfolio-card)";
 
@@ -86,24 +82,14 @@ export function DigitalClosetCaseStudy({
 /*  Shared bits                                              */
 /* ────────────────────────────────────────────────────────── */
 
-function SectionLabel({ n, label }: { n: string; label: string }) {
-  return (
-    <div className="mb-10 flex items-center gap-4 text-[11px] uppercase tracking-[0.32em] text-[var(--portfolio-text-muted)]/55">
-      <span className="h-px w-10 bg-[var(--portfolio-text-muted)]/30" />
-      <span>{n}</span>
-      <span className="text-[var(--portfolio-text)]/85">{label}</span>
-    </div>
-  );
-}
-
-function SectionHeading({ children }: { children: ReactNode }) {
+function SectionHeading({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <motion.h2
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 1 }}
-      className="max-w-[900px] leading-[1.1] tracking-[-0.01em] text-[var(--portfolio-text)]"
+      className={`max-w-[900px] leading-[1.1] tracking-[-0.01em] text-[var(--portfolio-text)] ${className}`}
       style={{
         fontFamily: "var(--portfolio-display-font)",
         fontSize: "clamp(28px, 3.6vw, 48px)",
@@ -115,11 +101,13 @@ function SectionHeading({ children }: { children: ReactNode }) {
   );
 }
 
-function Highlight({ children }: { children: ReactNode }) {
+function Caption({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <span className="rounded-sm bg-[var(--portfolio-accent)]/15 px-1.5 py-0.5 font-medium text-[var(--portfolio-accent)]">
+    <p
+      className={`text-[10px] uppercase tracking-[0.28em] text-[var(--portfolio-text-muted)]/50 ${className}`}
+    >
       {children}
-    </span>
+    </p>
   );
 }
 
@@ -258,32 +246,25 @@ function Hero({
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.18 }}
-          className="mt-12 max-w-xl"
+          className="mt-10 max-w-md"
         >
-          <div className="mb-3 text-[10px] uppercase tracking-[0.24em] text-[var(--portfolio-text-muted)]">
-            Overview
-          </div>
-          <p className="text-[14px] leading-[1.75] text-[var(--portfolio-text-muted)] md:text-[15px]">
-            For a Fall 2026 group project at UF, eight of us designed{" "}
-            <span className="text-[var(--portfolio-accent)]">The Dressing Room</span>, a
-            digital closet that helps college students keep track of what they own, plan
-            outfits, and try looks on a 3D avatar. I owned the{" "}
+          <p className="text-[15px] leading-[1.75] text-[var(--portfolio-text-muted)] md:text-[16px]">
+            A digital closet app for college students, built by a team of eight. I designed{" "}
             <span className="text-[var(--portfolio-accent)]">My Closet</span> and{" "}
-            <span className="text-[var(--portfolio-accent)]">Add Item</span> flows: how
-            clothes get into the app, and how you find them again.
+            <span className="text-[var(--portfolio-accent)]">Add Item</span>.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
             <ExternalButton
               href={LIVE_PROTOTYPE_URL}
-              label="View live prototype"
+              label="Live prototype"
               icon={ExternalLink}
               primary
               track="live_prototype"
             />
             <ExternalButton
               href={DEMO_VIDEO_URL}
-              label="Watch the demo"
+              label="Demo video"
               icon={PlayCircle}
               track="demo_video"
             />
@@ -300,7 +281,7 @@ function Hero({
           <HeroField label="My role" value="Product Designer" />
           <HeroField label="Team" value="8 students" />
           <HeroField label="Platform" value="iOS · Mobile" />
-          <HeroField label="Timeline" value="October — November 2026" />
+          <HeroField label="Timeline" value="Oct — Nov 2026" />
         </motion.div>
       </div>
 
@@ -360,75 +341,41 @@ function Hero({
 }
 
 /* ────────────────────────────────────────────────────────── */
-/*  01 — RESEARCH                                            */
+/*  RESEARCH                                                 */
 /* ────────────────────────────────────────────────────────── */
 
 const FINDINGS = [
-  {
-    title: "Out of sight, out of mind",
-    body: "People often forget what clothing they already own.",
-  },
-  {
-    title: "Planning takes too long",
-    body: "Putting outfits together is time-consuming and frustrating.",
-  },
-  {
-    title: "Show me, don't tell me",
-    body: "They want personalized outfit ideas and a way to see a look before they wear it.",
-  },
-  {
-    title: "Inspiration starts on Pinterest",
-    body: "Most of the clothes they want to wear, they find on Pinterest first.",
-  },
+  { title: "Forgotten clothes", body: "They lose track of what they own." },
+  { title: "Slow planning", body: "Putting outfits together takes too long." },
+  { title: "Pinterest first", body: "Most inspiration starts as a pin." },
 ];
 
 function ResearchSection() {
   return (
-    <section id="research" className="relative scroll-mt-24 py-32 md:py-44">
+    <section id="research" className="relative scroll-mt-24 py-28 md:py-36">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-        <SectionLabel n="01" label="Research" />
-
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
           <div className="lg:col-span-5">
-            <SectionHeading>
-              The problem wasn&apos;t too few clothes. It was{" "}
-              <span className="italic text-[var(--portfolio-accent)]">forgetting</span>{" "}
-              what was already in the closet.
-            </SectionHeading>
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1, delay: 0.1 }}
-              className="mt-6 max-w-[460px] text-[15px] leading-[1.8] text-[var(--portfolio-text-muted)]"
+            <div
+              className="text-[var(--portfolio-accent)]"
+              style={{
+                fontFamily: "var(--portfolio-display-font)",
+                fontSize: "clamp(64px, 8vw, 112px)",
+                fontWeight: 300,
+                lineHeight: 1,
+              }}
             >
-              Our team interviewed <Highlight>seven college students</Highlight> through a
-              Google Form about how they organize their wardrobes, plan outfits, shop, and
-              find inspiration, and what frustrated them about digital closet apps they had
-              already tried.
-            </motion.p>
-
-            <div className="mt-10 grid grid-cols-3 gap-4 border-t border-[var(--portfolio-border)]/10 pt-8">
-              {[
-                { k: "Simplify", v: "wardrobe organization" },
-                { k: "Ease", v: "outfit planning" },
-                { k: "Encourage", v: "intentional shopping" },
-              ].map((g) => (
-                <div key={g.k}>
-                  <div className="text-[10px] uppercase tracking-[0.24em] text-[var(--portfolio-accent)]">
-                    Goal
-                  </div>
-                  <div className="mt-2 text-[15px] text-[var(--portfolio-text)]">{g.k}</div>
-                  <div className="text-[12.5px] leading-[1.5] text-[var(--portfolio-text-muted)]/65">
-                    {g.v}
-                  </div>
-                </div>
-              ))}
+              7
             </div>
+            <SectionHeading className="mt-3">
+              student interviews. People{" "}
+              <span className="italic text-[var(--portfolio-accent)]">forget</span> what they
+              already own.
+            </SectionHeading>
           </div>
 
           <div className="lg:col-span-7">
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-3">
               {FINDINGS.map((f, i) => (
                 <motion.div
                   key={f.title}
@@ -439,29 +386,14 @@ function ResearchSection() {
                   className="rounded-sm border border-[var(--portfolio-border)]/10 p-6"
                   style={{ background: CLOSET_FRAME_BG }}
                 >
-                  <div className="text-[10px] uppercase tracking-[0.32em] text-[var(--portfolio-accent)]">
-                    Finding 0{i + 1}
-                  </div>
-                  <div
-                    className="mt-4 text-[var(--portfolio-text)]"
-                    style={{
-                      fontFamily: "var(--portfolio-display-font)",
-                      fontSize: "clamp(20px, 2vw, 26px)",
-                      fontWeight: 400,
-                      lineHeight: 1.2,
-                    }}
-                  >
-                    {f.title}
-                  </div>
-                  <p className="mt-3 text-[13.5px] leading-[1.65] text-[var(--portfolio-text-muted)]/75">
+                  <div className="text-[16px] text-[var(--portfolio-text)]">{f.title}</div>
+                  <p className="mt-2 text-[13.5px] leading-[1.6] text-[var(--portfolio-text-muted)]/70">
                     {f.body}
                   </p>
                 </motion.div>
               ))}
             </div>
-            <p className="mt-5 text-[11px] uppercase tracking-[0.22em] text-[var(--portfolio-text-muted)]/45">
-              Interviews and personas led by Sofia Godoy, project coordinator
-            </p>
+            <Caption className="mt-5">Research led by Sofia Godoy</Caption>
           </div>
         </div>
       </div>
@@ -470,7 +402,7 @@ function ResearchSection() {
 }
 
 /* ────────────────────────────────────────────────────────── */
-/*  02 — MY PART (filmstrip of every screen I designed)      */
+/*  WHAT I DESIGNED — filmstrip                              */
 /* ────────────────────────────────────────────────────────── */
 
 const MY_SCREENS = [
@@ -494,29 +426,12 @@ const MY_SCREENS = [
 
 function MyPartSection() {
   return (
-    <section id="my-part" className="relative scroll-mt-24 py-20 md:py-28">
+    <section id="my-part" className="relative scroll-mt-24 py-16 md:py-24">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-        <SectionLabel n="02" label="What I designed" />
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <SectionHeading>
-              Two flows: <span className="italic">getting clothes in</span>, and{" "}
-              <span className="italic">finding them again</span>.
-            </SectionHeading>
-          </div>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1, delay: 0.1 }}
-            className="max-w-[520px] text-[15px] leading-[1.8] text-[var(--portfolio-text-muted)] lg:col-span-5"
-          >
-            I took My Closet and Add Item from lo-fi to hi-fi: the closet grid, item
-            details, the camera flow for adding clothes, a wishlist that takes Pinterest
-            links, and the empty and error states around them. I also built shared components (tabs, search, filter chips, buttons, the
-            bottom nav) so eight people&apos;s screens would read as one app.
-          </motion.p>
-        </div>
+        <SectionHeading>
+          What I designed: <span className="italic">My Closet</span> +{" "}
+          <span className="italic">Add Item</span>
+        </SectionHeading>
       </div>
 
       <motion.div
@@ -524,17 +439,14 @@ function MyPartSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-60px" }}
         transition={{ duration: 1.1 }}
-        className="mt-14"
+        className="mt-12"
       >
         <div
           className="flex snap-x snap-mandatory gap-6 overflow-x-auto px-6 pb-6 md:px-10 [scrollbar-width:thin]"
           style={{ scrollPaddingLeft: "24px" }}
         >
-          {MY_SCREENS.map((s, i) => (
+          {MY_SCREENS.map((s) => (
             <div key={s.label} className="snap-start">
-              <div className="mb-3 text-[10px] uppercase tracking-[0.28em] text-[var(--portfolio-accent)]">
-                {String(i + 1).padStart(2, "0")}
-              </div>
               <PhoneScreen
                 src={s.src}
                 alt={s.alt}
@@ -545,16 +457,16 @@ function MyPartSection() {
           ))}
           <div className="w-2 shrink-0" aria-hidden />
         </div>
-        <p className="mx-auto mt-2 max-w-[1400px] px-6 text-[10px] uppercase tracking-[0.28em] text-[var(--portfolio-text-muted)]/45 md:px-10">
-          Scroll sideways · {MY_SCREENS.length} hi-fi screens
-        </p>
+        <Caption className="mx-auto mt-2 max-w-[1400px] px-6 md:px-10">
+          Scroll · {MY_SCREENS.length} screens
+        </Caption>
       </motion.div>
     </section>
   );
 }
 
 /* ────────────────────────────────────────────────────────── */
-/*  03 — DESIGN DECISIONS (vertical tabs)                    */
+/*  KEY DECISIONS (tabs)                                     */
 /* ────────────────────────────────────────────────────────── */
 
 type ScreenIcon = ElementType<{ size?: number; strokeWidth?: number; className?: string }>;
@@ -562,8 +474,7 @@ type ScreenIcon = ElementType<{ size?: number; strokeWidth?: number; className?:
 type Decision = {
   id: string;
   icon: ScreenIcon;
-  problemTitle: string;
-  problemBody: string;
+  problem: string;
   solutionTitle: string;
   solutionBody: string;
   screens: { src: string; alt: string; label: string }[];
@@ -573,12 +484,9 @@ const DECISIONS: Decision[] = [
   {
     id: "forgotten",
     icon: Shirt,
-    problemTitle: "Clothes get forgotten",
-    problemBody:
-      "Our top finding: people lose track of what they own. If the closet is hard to scan, the app just becomes another place things get forgotten.",
-    solutionTitle: "A closet you can scan in seconds",
-    solutionBody:
-      "My Clothes opens on a photo grid with search and category chips (Collections, Full look, Tops, Bottoms) up top. Each item page shows its color, size, and fabric, how many saved looks it's in, and a Try on avatar button, so a forgotten piece can go straight into an outfit.",
+    problem: "Clothes get forgotten",
+    solutionTitle: "A closet you can scan",
+    solutionBody: "Search, category chips, and item pages linked to saved looks.",
     screens: [
       { src: closetGrid, alt: "My Clothes grid with search and category chips", label: "My Clothes" },
       { src: itemDetail, alt: "Item detail with chips, saved-look count, and Try on avatar", label: "Item detail" },
@@ -587,12 +495,9 @@ const DECISIONS: Decision[] = [
   {
     id: "photos",
     icon: Camera,
-    problemTitle: "Messy photos, messy closet",
-    problemBody:
-      "Real clothes get photographed on beds, floors, and carpets. A grid where every item has a different background is hard to scan and doesn't feel like a closet you'd want to open.",
-    solutionTitle: "Photo tips up front, then Make Pretty",
-    solutionBody:
-      "Before the camera opens, quick tips show a bad and a good example of each rule: fit the whole item in frame, use bright light, keep the background plain. Users can turn them off for good. After the shot, Make Pretty puts every item on the same backdrop, so the closet looks consistent no matter where the photo was taken.",
+    problem: "Messy photos",
+    solutionTitle: "Make Pretty",
+    solutionBody: "Tips before the shot, one clean backdrop after it.",
     screens: [
       { src: photoTip, alt: "Photo tip with bad and good examples", label: "Photo tips" },
       { src: reviewPhotoOriginal, alt: "Review photo with the original background", label: "Original" },
@@ -602,12 +507,9 @@ const DECISIONS: Decision[] = [
   {
     id: "effort",
     icon: MousePointerClick,
-    problemTitle: "Adding items feels like homework",
-    problemBody:
-      "A closet app only works if people actually add their clothes, and every required field is another reason to stop halfway.",
-    solutionTitle: "Everything optional, almost nothing to type",
-    solutionBody:
-      "Adding starts from one sheet: Camera or Photos. On the New Item form every field is marked optional, and category, color, and size are tap targets instead of text boxes, so saving a piece takes a few taps.",
+    problem: "Adding items is a chore",
+    solutionTitle: "Nothing required",
+    solutionBody: "Every field is optional and tap-to-select.",
     screens: [
       { src: addSourceSheet, alt: "Add to my clothes sheet with Camera and Photos", label: "Add item" },
       { src: newItemDetails, alt: "New item form with optional tap-to-select details", label: "New item" },
@@ -616,12 +518,9 @@ const DECISIONS: Decision[] = [
   {
     id: "pinterest",
     icon: Link2,
-    problemTitle: "Inspiration lives on Pinterest",
-    problemBody:
-      "Most of what our users wanted to wear started as a pin. A wishlist that couldn't take a Pinterest link would miss where shopping actually begins.",
-    solutionTitle: "Paste a link, shop the pieces",
-    solutionBody:
-      "Paste a Pinterest or shop link and the look lands in your Wishlist. Get the Look marks each piece on the photo and lists them underneath. Each piece opens on a clean product photo instead of a cutout from the pin, so wishlist items match the style of the rest of the closet.",
+    problem: "Inspiration lives on Pinterest",
+    solutionTitle: "Paste a pin, shop the pieces",
+    solutionBody: "Each piece gets a clean product photo, not a cutout.",
     screens: [
       { src: wishlistPasteSheet, alt: "Add to wishlist sheet with a paste link field", label: "Paste a link" },
       { src: getTheLook, alt: "Get the Look with hotspots on each piece", label: "Get the look" },
@@ -631,12 +530,9 @@ const DECISIONS: Decision[] = [
   {
     id: "states",
     icon: Sparkles,
-    problemTitle: "Empty screens and dead ends",
-    problemBody:
-      "A brand-new closet is empty, and pasted links sometimes fail. Those are the moments people are most likely to give up.",
-    solutionTitle: "Empty and error states that point to the next step",
-    solutionBody:
-      "The empty closet explains the clean-backdrop promise before the first photo, and the empty wishlist says exactly what to paste. When a pin can't load, the error says why (it may be private or gone) and offers one way forward: try a different link.",
+    problem: "Empty screens and dead ends",
+    solutionTitle: "One clear next step",
+    solutionBody: "Every empty or broken screen tells you what to do next.",
     screens: [
       { src: emptyCloset, alt: "Empty closet state with an Add item button", label: "Empty closet" },
       { src: emptyWishlist, alt: "Empty wishlist state with a Paste a link button", label: "Empty wishlist" },
@@ -655,11 +551,11 @@ function DecisionsSection() {
       className="relative scroll-mt-24 border-t border-[var(--portfolio-border)]/10 py-20 md:py-28"
     >
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-        <SectionLabel n="03" label="Design decisions" />
+        <SectionHeading className="mb-12">Key decisions</SectionHeading>
 
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
-          <div className="lg:col-span-5">
-            <div className="flex flex-col gap-2" role="tablist" aria-label="Design decisions">
+          <div className="lg:col-span-4">
+            <div className="flex flex-col gap-2" role="tablist" aria-label="Key decisions">
               {DECISIONS.map((item, i) => {
                 const isActive = activeId === item.id;
                 const Icon = item.icon;
@@ -674,39 +570,29 @@ function DecisionsSection() {
                     viewport={{ once: true, margin: "-60px" }}
                     transition={{ duration: 0.9, delay: i * 0.05 }}
                     onClick={() => setActiveId(item.id)}
-                    className={`w-full rounded-sm border px-4 py-4 text-left transition-colors duration-300 ${
+                    className={`flex w-full items-center gap-3 rounded-sm border px-4 py-4 text-left transition-colors duration-300 ${
                       isActive
                         ? "border-[var(--portfolio-accent)]/45 bg-[var(--portfolio-card)]"
                         : "border-[var(--portfolio-border)] bg-[var(--portfolio-card)]/60 hover:border-[var(--portfolio-text)]/55"
                     }`}
                   >
-                    <div className="mb-2 text-[9px] uppercase tracking-[0.24em] text-[var(--portfolio-accent)]">
-                      Problem 0{i + 1}
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <Icon
-                        size={18}
-                        strokeWidth={1.25}
-                        className={`shrink-0 ${
-                          isActive
-                            ? "text-[var(--portfolio-accent)]"
-                            : "text-[var(--portfolio-text-muted)]"
-                        }`}
-                      />
-                      <span className="text-[14px] text-[var(--portfolio-text)]">
-                        {item.problemTitle}
-                      </span>
-                    </div>
-                    <div className="mt-2 pl-[30px] text-[12.5px] leading-[1.6] text-[var(--portfolio-text-muted)]/60">
-                      {item.problemBody}
-                    </div>
+                    <Icon
+                      size={18}
+                      strokeWidth={1.25}
+                      className={`shrink-0 ${
+                        isActive
+                          ? "text-[var(--portfolio-accent)]"
+                          : "text-[var(--portfolio-text-muted)]"
+                      }`}
+                    />
+                    <span className="text-[14px] text-[var(--portfolio-text)]">{item.problem}</span>
                   </motion.button>
                 );
               })}
             </div>
           </div>
 
-          <div className="min-w-0 lg:sticky lg:top-28 lg:col-span-7">
+          <div className="min-w-0 lg:sticky lg:top-28 lg:col-span-8">
             <AnimatePresence mode="wait">
               <motion.div
                 key={active.id}
@@ -716,14 +602,11 @@ function DecisionsSection() {
                 transition={{ duration: 0.35 }}
               >
                 <MediaFrame>
-                  <div className="mb-6 border-b border-[var(--portfolio-border)]/10 pb-6">
-                    <div className="text-[11px] uppercase tracking-[0.22em] text-[var(--portfolio-accent)]/80">
-                      What I designed
-                    </div>
-                    <h3 className="mt-3 text-[18px] text-[var(--portfolio-text)] md:text-[20px]">
+                  <div className="mb-6">
+                    <h3 className="text-[18px] text-[var(--portfolio-text)] md:text-[20px]">
                       {active.solutionTitle}
                     </h3>
-                    <p className="mt-2 text-[14px] leading-[1.75] text-[var(--portfolio-text-muted)] md:text-[15px]">
+                    <p className="mt-1 text-[14px] text-[var(--portfolio-text-muted)]/80">
                       {active.solutionBody}
                     </p>
                   </div>
@@ -736,8 +619,8 @@ function DecisionsSection() {
                         label={s.label}
                         className={
                           active.screens.length > 2
-                            ? "w-[150px] sm:w-[170px]"
-                            : "w-[170px] sm:w-[200px]"
+                            ? "w-[150px] sm:w-[180px]"
+                            : "w-[170px] sm:w-[210px]"
                         }
                       />
                     ))}
@@ -753,52 +636,25 @@ function DecisionsSection() {
 }
 
 /* ────────────────────────────────────────────────────────── */
-/*  04 — SCOPE: designing for what the team could build      */
+/*  SCOPE                                                    */
 /* ────────────────────────────────────────────────────────── */
 
 const SCOPE_CALLS = [
-  {
-    icon: Box,
-    title: "Ready-made garments",
-    body: "The prototype puts pre-made 3D garment templates on the avatar, so Try on avatar works for a demo set of clothes instead of promising it works on any photo.",
-  },
-  {
-    icon: RotateCw,
-    title: "A turntable instead of a slider",
-    body: "For the look viewer I cut a multi-angle slider and used a front still plus a looping 360° turntable video. People still see every side, and it was far less to build.",
-  },
-  {
-    icon: Layers,
-    title: "The closet is one tap from the studio",
-    body: "Try on avatar sits at the bottom of every item and piece page, so the closet I designed and the 3D studio stay connected.",
-  },
+  { icon: Box, title: "Ready-made 3D garments", body: "Try-on works for a demo set, not any photo." },
+  { icon: RotateCw, title: "360° turntable, no slider", body: "Every angle, far less to build." },
+  { icon: Layers, title: "One tap to try on", body: "Every item links straight to the avatar." },
 ];
 
 function ScopeSection() {
   return (
-    <section id="scope" className="relative scroll-mt-24 py-32 md:py-44">
+    <section id="scope" className="relative scroll-mt-24 py-28 md:py-36">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-        <SectionLabel n="04" label="Scope & tradeoffs" />
-
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-6">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <div className="lg:col-span-5">
             <SectionHeading>
-              Designed for a team with{" "}
-              <span className="italic text-[var(--portfolio-accent)]">one and a half</span>{" "}
-              developers.
+              Built for a team with{" "}
+              <span className="italic text-[var(--portfolio-accent)]">1.5 developers</span>
             </SectionHeading>
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1, delay: 0.1 }}
-              className="mt-6 max-w-[520px] text-[15px] leading-[1.8] text-[var(--portfolio-text-muted)]"
-            >
-              The app&apos;s Studio tab puts outfits on a 3D avatar that Jenny Li modeled and
-              textured in Maya, then exported through Blender. Lynette Hemingway coded every
-              screen, with one teammate helping. With that much 3D and that little dev time,
-              every interaction I designed had to be worth building.
-            </motion.p>
 
             <div className="mt-10 flex flex-col gap-4">
               {SCOPE_CALLS.map((c, i) => {
@@ -810,7 +666,7 @@ function ScopeSection() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-60px" }}
                     transition={{ duration: 0.9, delay: i * 0.08 }}
-                    className="flex gap-4 border-t border-[var(--portfolio-border)]/10 pt-5"
+                    className="flex gap-4 border-t border-[var(--portfolio-border)]/10 pt-4"
                   >
                     <Icon
                       size={20}
@@ -819,7 +675,7 @@ function ScopeSection() {
                     />
                     <div>
                       <div className="text-[15px] text-[var(--portfolio-text)]">{c.title}</div>
-                      <p className="mt-1 text-[13.5px] leading-[1.65] text-[var(--portfolio-text-muted)]/70">
+                      <p className="mt-1 text-[13.5px] text-[var(--portfolio-text-muted)]/70">
                         {c.body}
                       </p>
                     </div>
@@ -834,33 +690,29 @@ function ScopeSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 1.1, delay: 0.1 }}
-            className="lg:col-span-6"
+            className="lg:col-span-7"
           >
-            <MediaFrame className="h-full">
+            <MediaFrame>
               <div className="grid grid-cols-2 gap-4">
                 {[
-                  { src: avatarOutfit1, alt: "3D avatar wearing a light blue romper with ruffled sleeves", label: "Outfit 01" },
-                  { src: avatarOutfit2, alt: "3D avatar wearing a white and gold dress", label: "Outfit 02" },
+                  { src: avatarOutfit1, alt: "3D avatar wearing a light blue romper with ruffled sleeves" },
+                  { src: avatarOutfit2, alt: "3D avatar wearing a white and gold dress" },
                 ].map((a) => (
-                  <figure key={a.label}>
-                    <div className="overflow-hidden rounded-sm border border-[var(--portfolio-border)]/10">
-                      <img
-                        src={a.src}
-                        alt={a.alt}
-                        className="block aspect-[540/957] h-auto w-full object-cover"
-                        loading="lazy"
-                        draggable={false}
-                      />
-                    </div>
-                    <figcaption className="mt-3 text-center text-[10px] uppercase tracking-[0.24em] text-[var(--portfolio-text-muted)]/60">
-                      {a.label}
-                    </figcaption>
-                  </figure>
+                  <div
+                    key={a.src}
+                    className="overflow-hidden rounded-sm border border-[var(--portfolio-border)]/10"
+                  >
+                    <img
+                      src={a.src}
+                      alt={a.alt}
+                      className="block aspect-[540/957] h-auto w-full object-cover"
+                      loading="lazy"
+                      draggable={false}
+                    />
+                  </div>
                 ))}
               </div>
-              <p className="mt-6 text-center text-[10px] uppercase tracking-[0.32em] text-[var(--portfolio-text-muted)]/50">
-                3D avatar and outfits by Jenny Li
-              </p>
+              <Caption className="mt-5 text-center">3D avatar by Jenny Li</Caption>
             </MediaFrame>
           </motion.div>
         </div>
@@ -870,23 +722,24 @@ function ScopeSection() {
 }
 
 /* ────────────────────────────────────────────────────────── */
-/*  05 — BRAND (team)                                        */
+/*  BRAND (team)                                             */
 /* ────────────────────────────────────────────────────────── */
 
 const PALETTE = [
-  { hex: "#606D5B", label: "Sage" },
-  { hex: "#7B5E4A", label: "Walnut" },
-  { hex: "#583E2F", label: "Espresso" },
-  { hex: "#EEDFCF", label: "Linen", dark: true },
-  { hex: "#FEFCF3", label: "Cream", dark: true },
+  { hex: "#606D5B", dark: false },
+  { hex: "#7B5E4A", dark: false },
+  { hex: "#583E2F", dark: false },
+  { hex: "#EEDFCF", dark: true },
+  { hex: "#FEFCF3", dark: true },
 ];
 
 function BrandSection() {
   return (
-    <section id="brand" className="relative scroll-mt-24 border-t border-[var(--portfolio-border)]/10 py-20 md:py-28">
+    <section
+      id="brand"
+      className="relative scroll-mt-24 border-t border-[var(--portfolio-border)]/10 py-20 md:py-28"
+    >
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-        <SectionLabel n="05" label="Brand" />
-
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -895,7 +748,7 @@ function BrandSection() {
           className="grid gap-4 md:grid-cols-12"
         >
           <div
-            className="relative flex h-[320px] items-center justify-center overflow-hidden rounded-sm border border-[var(--portfolio-border)]/10 md:col-span-5 md:h-auto"
+            className="relative flex h-[280px] items-center justify-center overflow-hidden rounded-sm border border-[var(--portfolio-border)]/10 md:col-span-5 md:h-auto md:min-h-[260px]"
             style={{ background: CLOSET_FRAME_BG }}
           >
             <img
@@ -903,71 +756,41 @@ function BrandSection() {
               alt="The Dressing Room logo: a hanger inside a sage circle"
               className="max-h-[62%] max-w-[62%] object-contain drop-shadow-[0_8px_30px_rgba(0,0,0,0.25)]"
             />
-            <div className="absolute left-4 top-4 text-[10px] uppercase tracking-[0.32em] text-[var(--portfolio-accent)]">
-              Logo
-            </div>
-            <div className="absolute bottom-4 right-4 text-[10px] uppercase tracking-[0.28em] text-[var(--portfolio-text-muted)]/40">
-              By Emily Olster
-            </div>
           </div>
 
-          <div className="flex flex-col gap-4 md:col-span-7">
-            <div className="overflow-hidden rounded-sm border border-[var(--portfolio-border)]/10">
-              <div className="flex items-center justify-between border-b border-[var(--portfolio-border)]/10 bg-[var(--portfolio-card)] px-5 py-3">
-                <div className="text-[10px] uppercase tracking-[0.32em] text-[var(--portfolio-accent)]">
-                  Color palette
-                </div>
-                <div className="text-[10px] uppercase tracking-[0.28em] text-[var(--portfolio-text-muted)]/40">
-                  5 tokens
+          <div className="grid grid-cols-5 overflow-hidden rounded-sm border border-[var(--portfolio-border)]/10 md:col-span-7">
+            {PALETTE.map((p) => (
+              <div key={p.hex} className="relative h-36 md:h-auto md:min-h-[260px]" style={{ background: p.hex }}>
+                <div
+                  className={`absolute bottom-3 left-3 text-[9px] uppercase tracking-[0.2em] ${
+                    p.dark ? "text-black/60" : "text-white/85"
+                  }`}
+                >
+                  {p.hex}
                 </div>
               </div>
-              <div className="grid grid-cols-5">
-                {PALETTE.map((p) => (
-                  <div key={p.hex} className="relative h-28 md:h-36" style={{ background: p.hex }}>
-                    <div
-                      className={`absolute right-3 top-3 text-[9px] uppercase tracking-[0.24em] ${
-                        p.dark ? "text-black/55" : "text-white/75"
-                      }`}
-                    >
-                      {p.label}
-                    </div>
-                    <div
-                      className={`absolute bottom-3 left-3 text-[9px] uppercase tracking-[0.2em] ${
-                        p.dark ? "text-black/60" : "text-white/85"
-                      }`}
-                    >
-                      {p.hex}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="rounded-sm border border-[var(--portfolio-border)]/10 bg-[var(--portfolio-card)] p-6">
-              <p className="text-[14px] leading-[1.75] text-[var(--portfolio-text-muted)]/80">
-                Earthy sage and brown on warm cream, which lets the clothes be the most
-                colorful thing on screen.
-              </p>
-            </div>
+            ))}
           </div>
         </motion.div>
+        <Caption className="mt-5">Brand by Emily Olster</Caption>
       </div>
     </section>
   );
 }
 
 /* ────────────────────────────────────────────────────────── */
-/*  CLOSING — reflection, team, next case                     */
+/*  CLOSING — team, next case                                */
 /* ────────────────────────────────────────────────────────── */
 
 const TEAM = [
-  { name: "Sofia Godoy", role: "Project coordinator · research, persona, sitemap" },
-  { name: "Emily Olster", role: "Brand, logo, moodboard" },
-  { name: "Natalia Manna", role: "Home, navigation, recommendations" },
+  { name: "Sofia Godoy", role: "Coordinator, research" },
+  { name: "Emily Olster", role: "Brand" },
+  { name: "Natalia Manna", role: "Home, navigation" },
   { name: "Catalina Rodriguez", role: "Saved Looks, Wishlist, Item Details" },
-  { name: "Gayathri Gunda", role: "Recommend a Look, demo video" },
-  { name: "Jenny Li", role: "3D avatar and outfits" },
-  { name: "Lynette Hemingway", role: "Front-end build, usability testing" },
-  { name: "William Fleckenstein", role: "My Closet and Add Item" },
+  { name: "Gayathri Gunda", role: "Recommend a Look" },
+  { name: "Jenny Li", role: "3D avatar" },
+  { name: "Lynette Hemingway", role: "Development, testing" },
+  { name: "William Fleckenstein", role: "My Closet, Add Item" },
 ];
 
 function Closing({
@@ -979,7 +802,7 @@ function Closing({
 }) {
   const next = findProject(project.next) ?? projects[0];
   return (
-    <section id="closing" className="relative scroll-mt-24 overflow-hidden pb-20 pt-32 md:pt-44">
+    <section id="closing" className="relative scroll-mt-24 overflow-hidden pb-20 pt-24 md:pt-32">
       <div
         className="absolute inset-0 -z-10"
         style={{
@@ -987,60 +810,17 @@ function Closing({
         }}
       />
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-        <SectionLabel n="06" label="Reflection" />
-
-        <div className="grid gap-12 md:grid-cols-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1 }}
-            className="md:col-span-6"
-          >
-            <p
-              className="text-[var(--portfolio-text)]"
-              style={{
-                fontFamily: "var(--portfolio-display-font)",
-                fontSize: "clamp(22px, 2.6vw, 32px)",
-                fontWeight: 300,
-                lineHeight: 1.3,
-              }}
-            >
-              Eight people in one Figma file is its own design problem. Shared components
-              kept our screens consistent, and owning one slice of the app made it clear
-              what I was{" "}
-              <span className="italic text-[var(--portfolio-accent)]">accountable</span> for.
-            </p>
-            <p className="mt-6 max-w-[560px] text-[14px] leading-[1.75] text-[var(--portfolio-text-muted)]/75">
-              The hardest parts weren&apos;t screens. They were scheduling eight people and
-              getting 3D assets to run on a website. Both pushed us to cut scope early,
-              break the work into small tasks in Jira, and keep talking on Discord and in the
-              file.
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.1, delay: 0.1 }}
-            className="md:col-span-6"
-          >
-            <div className="mb-5 text-[11px] uppercase tracking-[0.22em] text-[var(--portfolio-text-muted)]/55">
-              The team
-            </div>
-            <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
-              {TEAM.map((m) => (
-                <li key={m.name} className="border-t border-[var(--portfolio-border)]/10 pt-3">
-                  <div className="text-[14px] text-[var(--portfolio-text)]">{m.name}</div>
-                  <div className="mt-1 text-[12.5px] leading-[1.5] text-[var(--portfolio-text-muted)]/60">
-                    {m.role}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        </div>
+        <SectionHeading className="mb-10">The team</SectionHeading>
+        <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
+          {TEAM.map((m) => (
+            <li key={m.name} className="border-t border-[var(--portfolio-border)]/10 pt-3">
+              <div className="text-[14px] text-[var(--portfolio-text)]">{m.name}</div>
+              <div className="mt-1 text-[12.5px] text-[var(--portfolio-text-muted)]/60">
+                {m.role}
+              </div>
+            </li>
+          ))}
+        </ul>
 
         <button
           type="button"

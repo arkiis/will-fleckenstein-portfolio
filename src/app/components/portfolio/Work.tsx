@@ -108,17 +108,31 @@ function ProjectCard({
       </motion.div>
 
       <div className="mt-5 flex flex-col gap-2 md:mt-6">
-        <h3
-          className="leading-tight tracking-[-0.02em]"
-          style={{
-            fontFamily: displayFont,
-            fontSize: "clamp(26px, 3vw, 36px)",
-            fontWeight: 400,
-            color: colors.text,
-          }}
-        >
-          {project.title}
-        </h3>
+        <div className="flex flex-wrap items-center gap-3">
+          <h3
+            className="leading-tight tracking-[-0.02em]"
+            style={{
+              fontFamily: displayFont,
+              fontSize: "clamp(26px, 3vw, 36px)",
+              fontWeight: 400,
+              color: colors.text,
+            }}
+          >
+            {project.title}
+          </h3>
+          {project.isNew && (
+            <span
+              className="rounded-full border px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.2em]"
+              style={{
+                color: colors.accent,
+                borderColor: `${colors.accent}66`,
+                backgroundColor: `${colors.accent}1a`,
+              }}
+            >
+              New
+            </span>
+          )}
+        </div>
         <p
           className="max-w-md text-[14px] leading-relaxed md:text-[15px]"
           style={{ color: colors.textMuted }}

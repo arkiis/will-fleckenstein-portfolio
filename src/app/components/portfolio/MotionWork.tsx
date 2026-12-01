@@ -7,6 +7,8 @@ import aboutMeVideo from "../../../imports/motion/about-me-video.mp4";
 import aboutMePoster from "../../../imports/motion/about-me-poster.jpg";
 import oceanBlueVideo from "../../../imports/motion/ocean-blue-product-video.mp4";
 import oceanBluePoster from "../../../imports/motion/ocean-blue-poster.jpg";
+import kidneyStonesVideo from "../../../imports/motion/kidney-stones-explainer.mp4";
+import kidneyStonesPoster from "../../../imports/motion/kidney-stones-poster.jpg";
 
 type MotionVideo = {
   slug: string;
@@ -53,10 +55,11 @@ const VIDEOS: MotionVideo[] = [
     youtubeId: "oTfxxzWTV1s",
   },
   {
-    slug: "arise",
-    title: "ARISE",
-    meta: "Class project",
-    youtubeId: "ZPaJv_kk9nc",
+    slug: "kidney-stones",
+    title: "Kidney Stones",
+    meta: "Motion graphics · explainer",
+    src: kidneyStonesVideo,
+    poster: kidneyStonesPoster,
   },
 ];
 

@@ -3,20 +3,15 @@ import { Analytics } from "@vercel/analytics/react";
 import type { BeforeSendEvent } from "@vercel/analytics";
 import App from "./app/App.tsx";
 import { loadClarity } from "./app/lib/clarity";
+import { applyOptOutFromUrl, isOptedOut } from "./app/lib/analyticsOptOut";
 import "./styles/index.css";
 
-/** In DevTools: localStorage.setItem("portfolio_analytics_opt_out", "1") */
+/** Skip events from browsers that opted out with ?analytics=off */
 function beforeSend(event: BeforeSendEvent): BeforeSendEvent | null {
-  try {
-    if (localStorage.getItem("portfolio_analytics_opt_out") === "1") {
-      return null;
-    }
-  } catch {
-    /* ignore */
-  }
-  return event;
+  return isOptedOut() ? null : event;
 }
 
+applyOptOutFromUrl();
 loadClarity();
 
 createRoot(document.getElementById("root")!).render(

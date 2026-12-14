@@ -71,6 +71,7 @@ export function Contact() {
           <motion.div whileHover={{ x: 4 }} transition={{ type: "spring", stiffness: 300 }}>
             © 2026 William Fleckenstein
           </motion.div>
+          <div>This site uses cookies for analytics</div>
         </motion.div>
       </div>
 
